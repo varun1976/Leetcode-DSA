@@ -1,23 +1,25 @@
 class Solution {
     public int findCircleNum(int[][] isConnected) {
-        int V=isConnected.length;
         int provinces=0;
-        boolean isVisited[]=new boolean[V];
+        int V=isConnected.length;
+        boolean vis[]=new boolean[V];
         for(int i=0;i<V;i++){
-            if(!isVisited[i]){
+            if(!vis[i]){
                 provinces++;
-                dfs(i,isConnected,isVisited);
+                dfs(i,isConnected,vis);
             }
         }
         return provinces;
     }
-    public void dfs(int ver,int isConnected[][],boolean isVisited[]){
-        if(isVisited[ver])
-            return;
-        isVisited[ver]=true;
+
+    public void dfs(int ver,int[][] isConnected,boolean vis[]){
+        if(vis[ver]) return;
+        vis[ver]=true;
+
         for(int i=0;i<isConnected.length;i++){
-            if(isConnected[ver][i]==1)
-                dfs(i,isConnected,isVisited);
+            if(isConnected[ver][i]==1){
+                dfs(i,isConnected,vis);
+            }
         }
     }
 }
