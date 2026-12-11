@@ -1,24 +1,26 @@
 class Solution {
     public int numIslands(char[][] grid) {
-        int n=grid.length,m=grid[0].length;
+        int m=grid.length,n=grid[0].length;
+        boolean vis[][]=new boolean[m][n];
+
         int islands=0;
-        boolean vis[][]=new boolean[n][m];
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(!vis[i][j] && grid[i][j]=='1'){
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(grid[i][j]=='1' && !vis[i][j]){
                     islands++;
-                    dfs(grid,vis,i,j,n,m);
+                    dfs(i,j,grid,m,n,vis);
                 }
             }
         }
         return islands;
     }
-    public void dfs(char[][] grid,boolean vis[][],int row,int col,int n,int m){
-        if(row<0 || row>=n || col<0 || col>=m || vis[row][col] || grid[row][col]!='1') return;
+
+    public void dfs(int row,int col,char grid[][],int m,int n,boolean vis[][]){
+        if(row<0 || row>=m || col<0 || col>=n || vis[row][col] || grid[row][col]!='1') return;
         vis[row][col]=true;
-        dfs(grid,vis,row-1,col,n,m);
-        dfs(grid,vis,row,col+1,n,m);
-        dfs(grid,vis,row+1,col,n,m);
-        dfs(grid,vis,row,col-1,n,m);
+        dfs(row-1,col,grid,m,n,vis);
+        dfs(row,col+1,grid,m,n,vis);
+        dfs(row+1,col,grid,m,n,vis);
+        dfs(row,col-1,grid,m,n,vis);
     }
 }
