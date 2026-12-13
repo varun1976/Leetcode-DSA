@@ -9,7 +9,14 @@ class Solution {
     }
     public int rob(int[] nums) {
         int n=nums.length;
-        Integer dp[]=new Integer[n];
-        return f(n-1,nums,dp);
+        Integer dp[]=new Integer[n+1];
+        dp[1]=nums[0];
+        dp[0]=0;
+        for(int ind=1;ind<n;ind++){
+            int take=nums[ind]+dp[ind-2+1];
+            int notTake=dp[ind];
+            dp[ind+1]=Math.max(take,notTake);
+        }
+        return dp[n];
     }
 }
