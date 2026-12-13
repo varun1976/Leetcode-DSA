@@ -8,12 +8,11 @@ class Solution {
         return up+left;
     }
     public int uniquePaths(int m, int n) {
-        int curr[];
+        int curr[]=new int[n];
         int prev[]=new int[n];
         prev[0]=1;
+        curr[0]=1;
         for(int i=0;i<m;i++){
-            curr=new int[n];
-            curr[0]=1;
             for(int j=0;j<n;j++){
                 if(i==0&&j==0) continue;
                 int up=0,left=0;
