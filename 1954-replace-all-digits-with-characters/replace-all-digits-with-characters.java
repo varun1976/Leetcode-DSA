@@ -6,8 +6,8 @@ class Solution {
             if(i%2==0) sb.append(s.charAt(i));
             else{
                 int charAscii=(int)s.charAt(i-1);
-                int digitAscii=(int)s.charAt(i)-'0';
-                sb.append((char)(charAscii+digitAscii));
+                int shift=(int)s.charAt(i)-'0';
+                sb.append((char)(charAscii+shift));
             }
         }
         return sb.toString();
