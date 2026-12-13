@@ -1,34 +1,35 @@
 class Solution {
-    public int help(int ind,int coins[],int amount,int dp[][]){
+    public int f(int ind,int target,int coins[]){
+        if(target==0) return 0;
         if(ind==0){
-            if(amount%coins[0]==0) return amount/coins[0];
-            return (int)1e9;
+            if(target%coins[0]==0) return target/coins[0];
+            return (int)1e7;
         }
-        if(dp[ind][amount]!=-1) return dp[ind][amount];
-        int notPick=help(ind-1,coins,amount,dp);
-        int pick=(int)1e9;
-        if(amount>=coins[ind]) pick=1+help(ind,coins,amount-coins[ind],dp);
-        return dp[ind][amount]=Math.min(pick,notPick);
+
+        int take=(int)1e7;
+        if(target-coins[ind]>=0) take=1+f(ind,target-coins[ind],coins);
+        int notTake=f(ind-1,target,coins);
+
+        return Math.min(take,notTake);
     }
     public int coinChange(int[] coins, int amount) {
         int n=coins.length;
-        int prev[]=new int[amount+1];
-        for(int j=0;j<=amount;j++){
-            if(j%coins[0]==0) prev[j]=j/coins[0];
-            else prev[j]=(int)1e9;
+        int dp[][]=new int[n][amount+1];
+        for(int i=0;i<n;i++) dp[i][0]=0;
+        for(int i=1;i<=amount;i++){
+            if(i%coins[0]==0) dp[0][i]=i/coins[0];
+            else dp[0][i]=(int)1e7;
         }
         for(int ind=1;ind<n;ind++){
-            int curr[]=new int[amount+1];
-            for(int j=0;j<=amount;j++){
-                int notPick=prev[j];
-                int pick=(int)1e9;
-                if(j>=coins[ind]) pick=1+curr[j-coins[ind]];
-                curr[j]=Math.min(pick,notPick);
+            for(int target=1;target<=amount;target++){
+                int take=(int)1e7;
+                if(target-coins[ind]>=0) take=1+dp[ind][target-coins[ind]];
+                int notTake=dp[ind-1][target];
+
+                dp[ind][target]=Math.min(take,notTake);
+
             }
-            prev=curr;
         }
-        int res=prev[amount];
-        if(res>=(int)1e9) return -1;
-        return res;
+        return dp[n-1][amount]==1e7?-1:dp[n-1][amount];
     }
 }
