@@ -7,12 +7,12 @@ class Solution {
         for(int i=0;i<t.length();i++){
             freq[t.charAt(i)]++;
         }
-        int left=0,start=0;
+        int left=0,right=0,start=0;
         int missing=t.length();
 
         int minLen = Integer.MAX_VALUE;
 
-        for(int right=0;right<s.length();right++){
+        while(right<s.length()){
             char ch = s.charAt(right); 
             if(freq[ch]>0){
                 missing--;
@@ -32,6 +32,7 @@ class Solution {
                 }
                 left++;
             }
+            right++;
         }
         if(minLen == Integer.MAX_VALUE) return "";
         return s.substring(start,start+minLen);
