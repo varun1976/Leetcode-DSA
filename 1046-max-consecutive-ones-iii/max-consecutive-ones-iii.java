@@ -7,11 +7,12 @@ class Solution {
             if(nums[r]==0){
                 zcount++;
             }
-            while(zcount>k){
+            if(zcount>k){
                 if(nums[l]==0) k++;
                 l++;
+            }else{
+                maxi=Math.max(maxi,r-l+1);
             }
-            maxi=Math.max(maxi,r-l+1);
             r++;
         }
         return maxi;
