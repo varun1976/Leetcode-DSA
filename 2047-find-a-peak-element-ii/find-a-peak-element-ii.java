@@ -1,34 +1,30 @@
-
 class Solution {
+    public int frow(int [][] mat, int n, int m, int mid){
+        int idx=-1, max=-1;
+        for(int i=0; i< mat.length;i++){
+            if(mat[i][mid]> max){
+                max= mat[i][mid];
+                idx=i;
+            }
+        }
+        return idx;
+    }
     public int[] findPeakGrid(int[][] mat) {
-        int m = mat.length;
-        int n = mat[0].length;
-        int low = 0;
-        int high = m - 1;
-        while (low < high) {
-            int mid = low + (high - low) / 2;
-            // Find maximum element in middle row
-            int col = 0;
-            for (int j = 1; j < n; j++) {
-                if (mat[mid][j] > mat[mid][col]) {
-                    col = j;
-                }
-            }
-            // Compare with bottom element
-            if (mat[mid][col] > mat[mid + 1][col]) {
-                high = mid;
-            } else {
-                low = mid + 1;
+        int n= mat.length, m= mat[0].length;
+        int low=0, high=m-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int row=frow(mat, n,m,mid);
+            int left= mid-1>= 0? mat[row][mid-1]:-1;
+            int right= mid+1<m? mat[row][mid+1]:-1;
+            if(mat[row][mid]> left && mat[row][mid]> right){
+                return new int []{row, mid};
+            }else if( mat[row][mid]<left){
+                high=mid-1;
+            }else{
+                low=mid+1;
             }
         }
-        // Find maximum element in the peak row
-        int col = 0;
-
-        for (int j = 1; j < n; j++) {
-            if (mat[low][j] > mat[low][col]) {
-                col = j;
-            }
-        }
-        return new int[]{low, col};
+        return new int []{-1,-1};
     }
 }
